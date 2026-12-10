@@ -488,3 +488,45 @@ def dashboard_stats(db_path: Path | str = DB_PATH) -> dict[str, int]:
             "recovered": count("SELECT COUNT(*) FROM recoveries WHERE status='completed'"),
         }
 
+
+def seed_api_demo(db_path: Path | str = DB_PATH) -> None:
+    """Seed a minimal deployment demo without importing UI/ML dependencies."""
+    init_db(db_path)
+    if get_users(db_path):
+        return
+    owner = insert_user("Aarav (Owner)", "owner", db_path)
+    finder = insert_user("Meera (Finder)", "finder", db_path)
+    insert_user("Campus Admin", "admin", db_path)
+    insert_report(
+        report_type="lost",
+        user_id=owner,
+        item_name="Black leather wallet",
+        category="Wallet",
+        description="Slim black leather wallet with brown stitching.",
+        location="College Library",
+        event_time="2026-12-10T17:30",
+        brand="Urban",
+        color="Black",
+        visible_characteristics="brown stitching, silver zipper",
+        confidential_characteristics={
+            "inner_lining_color": "dark green",
+            "inside_sticker": "tiny mountain sticker",
+            "engraved_initials": "A.K.",
+        },
+        db_path=db_path,
+    )
+    insert_report(
+        report_type="found",
+        user_id=finder,
+        item_name="Black leather wallet",
+        category="Wallet",
+        description="Black leather wallet found near the library reading area.",
+        location="Library",
+        event_time="2026-12-10T18:10",
+        brand="Urban",
+        color="Black",
+        visible_characteristics="brown stitching, silver zipper",
+        custody_location="Campus Security Desk",
+        db_path=db_path,
+    )
+

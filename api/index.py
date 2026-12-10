@@ -12,8 +12,7 @@ os.environ.setdefault(
 from fastapi import FastAPI
 from fastapi.responses import HTMLResponse
 
-from database import dashboard_stats
-from sample_data import seed_demo
+from database import dashboard_stats, seed_api_demo
 
 
 app = FastAPI(title="Lost & Found Detective AI")
@@ -22,7 +21,7 @@ application = app
 
 @app.on_event("startup")
 def prepare_demo_database() -> None:
-    seed_demo()
+    seed_api_demo()
 
 
 @app.get("/", response_class=HTMLResponse)
