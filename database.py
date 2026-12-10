@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sqlite3
 from contextlib import contextmanager
 from datetime import datetime
@@ -10,7 +11,7 @@ from pathlib import Path
 from typing import Any, Iterable
 
 
-DB_PATH = Path(__file__).with_name("lost_found.db")
+DB_PATH = Path(os.environ.get("LOST_FOUND_DB_PATH", Path(__file__).with_name("lost_found.db")))
 
 
 @contextmanager

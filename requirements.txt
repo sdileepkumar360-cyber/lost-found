@@ -4,4 +4,5 @@ plotly>=5.24
 Pillow>=10.4
 scikit-learn>=1.5
 qrcode[pil]>=7.4
+fastapi>=0.115
 
